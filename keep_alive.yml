@@ -1,0 +1,15 @@
+name: Keep Streamlit App Alive
+
+on:
+  schedule:
+    # 每 3 天中午 12 点自动触发一次访问 (Cron 表达式)
+    - cron: '0 12 */3 * *'
+  workflow_dispatch: # 支持手动点按钮触发测试
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Streamlit App
+        run: |
+          curl -s https://icu-abi-prediction-wbdlsktz.streamlit.app/ > /dev/null
